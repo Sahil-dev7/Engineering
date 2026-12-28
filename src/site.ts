@@ -2,10 +2,12 @@ export const brand = {
   name: 'R.K. ENGINEERING WORKS',
   shortName: 'R.K.',
   tagline: 'QUALITY ENGINEERING. STRONG RELATIONSHIPS. RELIABLE SOLUTIONS.',
-  phoneDisplay: '+91 8827562007',
-  phone: '+918827562007',
+  phoneDisplay: '+91 7354911279',
+  phone: '+917354911279',
+  phoneSecondaryDisplay: '+91 8827562007',
+  phoneSecondary: '+918827562007',
   email: 'enquiry@rk.engineering.com',
-  whatsapp: '918827562007',
+  whatsapp: '917354911279',
   address: '6, Panchal Market, Tejaji Nagar, Indore, Madhya Pradesh, India.',
   gstin: '23FWMPS4434K1Z0',
   state: 'Madhya Pradesh, Code: 23',
@@ -14,35 +16,35 @@ export const brand = {
 
 export const images = {
   logo: '/images/rk-engineering-logo.jpg',
+  logoFull: '/images/local/rk-engineering-logo-full.jpeg',
   hero: '/images/eot-crane.jpg',
   facility: '/images/eot-crane.jpg',
-  hoist: '/images/instagram-job-2.jpg',
+  hoist: '/images/local/double-hoist-system.jpeg',
   products: {
-    eotCrane: '/images/eot-crane.jpg',
-    gantryCrane: '/images/gantry-steelworks.jpg',
-    jibCrane: '/images/jib-crane.png',
-    wireRopeHoist: '/images/wire-rope-hoist.jpg',
-    goodsLift: '/images/goods-lift.jpg',
-    fabrication: '/images/fabrication-welding.jpg',
+    eotCrane: '/images/local/double-girder-crane-rk.jpeg',
+    gantryCrane: '/images/local/gantry-lifting-equipment.jpeg',
+    jibCrane: '/images/local/jib-crane-rk.jpeg',
+    wireRopeHoist: '/images/local/overhead-hoist-yellow.jpeg',
+    goodsLift: '/images/local/goods-lift-platform.jpeg',
+    fabrication: '/images/local/double-girder-crane-rk.jpeg',
   },
   services: {
-    crane: '/images/eot-crane.jpg',
-    repair: '/images/crane-maintenance.jpg',
-    components: '/images/eot-crane.jpg',
-    structures: '/images/eot-crane.jpg',
-    manufacturing: '/images/eot-crane.jpg',
-    support: '/images/crane-maintenance.jpg',
+    crane: '/images/local/single-girder-crane-rk.jpeg',
+    repair: '/images/local/workshop-overhead-crane.jpeg',
+    components: '/images/local/crane-trolley-yellow.jpeg',
+    structures: '/images/local/workshop-overhead-crane.jpeg',
+    manufacturing: '/images/local/double-girder-crane-rk.jpeg',
+    support: '/images/local/single-girder-crane-rk.jpeg',
   },
 }
 
-export type ProductCategory = 'crane' | 'lift' | 'hoist' | 'custom'
+export type ProductCategory = 'crane' | 'lift' | 'hoist'
 
 export const productCategories: { id: 'all' | ProductCategory; label: string }[] = [
   { id: 'all', label: 'All products' },
   { id: 'crane', label: 'Cranes' },
   { id: 'lift', label: 'Lifts' },
   { id: 'hoist', label: 'Hoists' },
-  { id: 'custom', label: 'Custom fabrication' },
 ]
 
 export const productRange: {
@@ -69,7 +71,7 @@ export const productRange: {
     category: 'crane',
     description: 'Ground-supported crane arrangement for outdoor yards and open work areas.',
     image: images.products.gantryCrane,
-    imageAlt: 'Gantry crane at an industrial steelworks, illustrative reference photo',
+    imageAlt: 'R.K. Engineering Works gantry and lifting equipment',
   },
   {
     name: 'Double Gantry Crane',
@@ -81,21 +83,21 @@ export const productRange: {
     category: 'crane',
     description: 'Localised lifting arrangement for a workstation or production area.',
     image: images.products.jibCrane,
-    imageAlt: 'Wall-mounted jib crane in an industrial building, public-domain archival photo',
+    imageAlt: 'R.K. Engineering Works jib crane product',
   },
   {
     name: 'Electric Goods Lift',
     category: 'lift',
     description: 'Electric-drive option for moving goods vertically between working levels.',
     image: images.products.goodsLift,
-    imageAlt: 'Historic freight elevator, used as an illustrative reference photo',
+    imageAlt: 'Goods lift platform',
   },
   {
     name: 'Hydraulic Goods Lift',
     category: 'lift',
     description: 'Hydraulic-drive option for vertical transfer of materials between floors.',
     image: images.products.goodsLift,
-    imageAlt: 'Historic freight elevator, used as an illustrative reference photo',
+    imageAlt: 'Industrial goods lift platform',
   },
   {
     name: 'Heavy-Duty Overhead Crane Crab',
@@ -109,21 +111,21 @@ export const productRange: {
     category: 'hoist',
     description: 'Winch-based lifting equipment for industrial material-handling requirements.',
     image: images.products.wireRopeHoist,
-    imageAlt: 'Orange electric wire-rope hoist, illustrative reference photo',
+    imageAlt: 'Industrial overhead hoist',
   },
   {
     name: 'European Wire Rope Hoist',
     category: 'hoist',
     description: 'Wire-rope hoist category for project-specific industrial lifting requirements.',
     image: images.products.wireRopeHoist,
-    imageAlt: 'Orange electric wire-rope hoist, illustrative reference photo',
+    imageAlt: 'Local wire-rope hoist product',
   },
   {
     name: 'Heavy-Duty Wire Rope Hoist',
     category: 'hoist',
     description: 'Wire-rope lifting equipment for industrial material-handling requirements.',
     image: images.products.wireRopeHoist,
-    imageAlt: 'Orange electric wire-rope hoist, illustrative reference photo',
+    imageAlt: 'Heavy-duty wire-rope hoist',
   },
   {
     name: 'Chain Hoist',
@@ -132,82 +134,13 @@ export const productRange: {
     image: images.hoist,
     imageAlt: 'Hoist and crane structure in an R.K. Engineering Works workshop photo',
   },
-  {
-    name: 'Custom Fabrication',
-    category: 'custom',
-    description: 'Fabricated structures and lifting-related components planned around project requirements.',
-    image: images.products.fabrication,
-    imageAlt: 'Steel fabrication work in progress, illustrative reference photo',
-  },
-]
-
-export const productPhotoCredits = [
-  {
-    label: 'Gantry crane',
-    attribution: 'Borvan53',
-    license: 'CC BY-SA 4.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    source: 'https://commons.wikimedia.org/wiki/File:Slabs_gantry_crane_at_Avil%C3%A9s.jpg',
-  },
-  {
-    label: 'Jib crane',
-    attribution: 'United States Department of Energy, public domain; cropped to fit',
-    source: 'https://commons.wikimedia.org/wiki/File:Pantex_Plant_Building_12-44-1_Jib_Crane.png',
-  },
-  {
-    label: 'Wire-rope hoist',
-    attribution: 'Aldifahri16',
-    license: 'CC BY-SA 4.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    source: 'https://commons.wikimedia.org/wiki/File:Electric-wire-rope-hoist.jpg',
-  },
-  {
-    label: 'Freight elevator',
-    attribution: 'Waltraud.gropius',
-    license: 'CC BY-SA 4.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    source: 'https://commons.wikimedia.org/wiki/File:2023-11-06_Historischer_Lastenaufzug_im_Fagus-Werk.jpg',
-  },
-  {
-    label: 'Electric chain hoist',
-    attribution: 'Aldifahri16',
-    license: 'CC BY-SA 4.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    source: 'https://commons.wikimedia.org/wiki/File:Electric-chain-hoist-hoist-elektrik-rantai.jpg',
-  },
-  {
-    label: 'Monorail hoist',
-    attribution: 'U.S. Historic American Engineering Record, public domain; cropped',
-    source: 'https://commons.wikimedia.org/wiki/File:VIEW_OF_HALF-TON_MONORAIL_HOIST_LOCATED_AT_NORTH_END_OF_BRIDGE_CRANE_-_Vandenberg_Air_Force_Base,_Space_Launch_Complex_3,_Launch_Pad_3_West,_Napa_and_Alden_Roads,_Lompoc,_Santa_HAER_CAL,42-LOMP,1C-48.tif',
-  },
-  {
-    label: 'Crane trolley and lifting device',
-    attribution: 'Antti Leppänen',
-    license: 'CC BY 4.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-    source: 'https://commons.wikimedia.org/wiki/File:Trolley_and_lifting_device_overhead_crane_VLJ_repository_2.jpg',
-  },
-  {
-    label: 'Steel-cable winch',
-    attribution: 'Gkm563',
-    license: 'CC0 1.0',
-    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-    source: 'https://commons.wikimedia.org/wiki/File:Red_wheeled_steel-cable_winch_machine_01.jpg',
-  },
-  {
-    label: 'Steel-cable winch detail',
-    attribution: 'Gkm563',
-    license: 'CC0 1.0',
-    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-    source: 'https://commons.wikimedia.org/wiki/File:Steel_cable_drum_detail_on_red_winch_machine_02.jpg',
-  },
 ]
 
 export const navigation = [
   { label: 'Home', href: '#home' },
   { label: 'Products', href: '#products' },
-  { label: 'Services', href: '#services' },
   { label: 'Industries', href: '#industries' },
+  { label: 'Services', href: '#services' },
   { label: 'About Us', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ]

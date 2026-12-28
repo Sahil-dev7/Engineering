@@ -13,7 +13,7 @@ import {
 } from 'lucide-react'
 import { catalogListings, type CatalogListing } from './catalog-listings'
 import { catalogFamilies, catalogGroups, type CatalogFamily } from './catalog-families'
-import { brand, productPhotoCredits, productRange } from './site'
+import { brand, productRange } from './site'
 
 const pageSize = 12
 
@@ -327,7 +327,8 @@ export default function CatalogSection({ onQuote }: { onQuote: (item: string) =>
     ? activeLocalProducts.filter((product) => `${product.name} ${product.description}`.toLocaleLowerCase().includes(normalizedVariantSearch))
     : activeLocalProducts
   const pageCount = Math.max(1, Math.ceil(filteredListings.length / pageSize))
-  const visibleListings = filteredListings.slice((variantPage - 1) * pageSize, variantPage * pageSize)
+  const safeVariantPage = Math.min(variantPage, pageCount)
+  const visibleListings = filteredListings.slice((safeVariantPage - 1) * pageSize, safeVariantPage * pageSize)
   const galleryFamily = catalogFamilies.find((family) => family.id === galleryFamilyId)
 
   useEffect(() => {
@@ -356,8 +357,16 @@ export default function CatalogSection({ onQuote }: { onQuote: (item: string) =>
     setGalleryFamilyId(family.id)
   }
 
+  const goToVariantPage = (page: number) => {
+    const nextPage = Math.max(1, Math.min(pageCount, page))
+    setVariantPage(nextPage)
+    window.requestAnimationFrame(() => {
+      document.querySelector('.catalog-variants')?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+    })
+  }
+
   return (
-    <section id="products" className="bg-[var(--paper)] py-20 lg:py-28">
+    <section id="products" className="bg-[var(--paper)] py-14 lg:py-20">
       <div className="container-shell">
         <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -369,20 +378,15 @@ export default function CatalogSection({ onQuote }: { onQuote: (item: string) =>
               Browse R.K. Engineering Works products alongside a sourced reference catalogue of cranes, hoists, components and lifts.
             </p>
           </div>
-          <div className="catalog-inventory-count">
-            <strong>{catalogListings.length}</strong>
-            <span>reference listings</span>
-            <i aria-hidden="true" />
-            <strong>{productRange.length}</strong>
-            <span>existing R.K. products</span>
+          <div className="catalog-inventory-summary" aria-label="Catalogue size">
+            <strong>{productRange.length} R.K. products</strong>
+            <span>{catalogListings.length} sourced reference listings</span>
           </div>
         </div>
 
         <div className="catalog-pricing-note">
-          <span className="catalog-note-mark">i</span>
           <p>
-            Prices shown in product details are attributed M.V. Engineering listing references, not R.K. Engineering Works prices.
-            R.K. Engineering quotations are <strong>Price on Request</strong>.
+            Reference prices are from M.V. Engineering listings; R.K. Engineering quotations are <strong>Price on Request</strong>.
           </p>
         </div>
 
@@ -425,7 +429,7 @@ export default function CatalogSection({ onQuote }: { onQuote: (item: string) =>
         </p>
 
         {visibleFamilies.length > 0 ? (
-          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="catalog-family-grid">
             {visibleFamilies.map(({ family, listings, localProducts, matchingListings }) => (
               <article key={family.id} className="catalog-family-card">
                 <button
@@ -475,22 +479,8 @@ export default function CatalogSection({ onQuote }: { onQuote: (item: string) =>
         <details className="catalog-credits">
           <summary>Image sources, attribution &amp; licences</summary>
           <p className="mt-3 text-[12px] leading-6 text-[#66727D]">
-            Reference photographs are not from M.V. Engineering and do not represent R.K. Engineering Works installations.
-            Images are sized or cropped for display; each source and licence is linked below.
+            Catalogue photographs are from the R.K. Engineering Works local asset folder. Representative images may not show every listed configuration.
           </p>
-          <ul>
-            {productPhotoCredits.map((credit) => (
-              <li key={credit.label}>
-                <a href={credit.source} target="_blank" rel="noreferrer">{credit.label} — {credit.attribution}</a>
-                {credit.license && (
-                  <>
-                    {' · '}
-                    <a href={credit.licenseUrl} target="_blank" rel="noreferrer">{credit.license}</a>
-                  </>
-                )}
-              </li>
-            ))}
-          </ul>
         </details>
       </div>
 
@@ -568,7 +558,7 @@ export default function CatalogSection({ onQuote }: { onQuote: (item: string) =>
                   <div className="catalog-listing-list">
                     {visibleListings.map((listing, index) => (
                       <ListingDetails
-                        key={`${listing.sourceCategory}-${listing.sourceUrl}-${(variantPage - 1) * pageSize + index}`}
+                        key={`${listing.sourceCategory}-${listing.sourceUrl}-${(safeVariantPage - 1) * pageSize + index}`}
                         listing={listing}
                         onQuote={onQuote}
                       />
@@ -579,11 +569,23 @@ export default function CatalogSection({ onQuote }: { onQuote: (item: string) =>
                 )}
                 {pageCount > 1 && (
                   <nav className="catalog-pagination" aria-label="Product listing pages">
-                    <button type="button" onClick={() => setVariantPage(Math.max(1, variantPage - 1))} disabled={variantPage === 1}>
+                    <button type="button" onClick={() => goToVariantPage(safeVariantPage - 1)} disabled={safeVariantPage === 1}>
                       <ChevronLeft size={16} /> Previous
                     </button>
-                    <span>Page {variantPage} of {pageCount}</span>
-                    <button type="button" onClick={() => setVariantPage(Math.min(pageCount, variantPage + 1))} disabled={variantPage === pageCount}>
+                    <div className="catalog-page-numbers" aria-label="Choose product listing page">
+                      {Array.from({ length: pageCount }, (_, index) => index + 1).map((page) => (
+                        <button
+                          type="button"
+                          key={page}
+                          className={page === safeVariantPage ? 'catalog-page-number-active' : ''}
+                          aria-current={page === safeVariantPage ? 'page' : undefined}
+                          onClick={() => goToVariantPage(page)}
+                        >
+                          {page}
+                        </button>
+                      ))}
+                    </div>
+                    <button type="button" onClick={() => goToVariantPage(safeVariantPage + 1)} disabled={safeVariantPage === pageCount}>
                       Next <ChevronRight size={16} />
                     </button>
                   </nav>

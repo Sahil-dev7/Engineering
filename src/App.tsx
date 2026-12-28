@@ -1,17 +1,22 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import {
-  ArrowDown,
   ArrowRight,
   Building2,
-  CircleGauge,
-  Cog,
+  CarFront,
+  Factory,
+  HardHat,
   Hammer,
+  HeartPulse,
+  Leaf,
+  PackageCheck,
+  Zap,
+  Check,
   Mail,
   MapPin,
   Menu,
   MessageCircle,
   Phone,
-  ShieldCheck,
+  Settings,
   Wrench,
   X,
 } from 'lucide-react'
@@ -27,61 +32,75 @@ const whatsappUrl = `https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(w
 const services = [
   {
     title: 'EOT crane systems',
-    description: 'Manufacturing and supply enquiries for overhead lifting systems and material handling requirements.',
-    icon: Cog,
+    description: 'Manufacture and supply of overhead lifting systems.',
+    detail: 'New crane systems',
+    icon: Settings,
   },
   {
     title: 'Crane repair & maintenance',
-    description: 'Maintenance and repair enquiries for existing crane systems and related equipment.',
+    description: 'Maintenance and repair for existing crane systems.',
+    detail: 'Uptime & reliability',
     icon: Wrench,
   },
   {
     title: 'Crane components & spares',
-    description: 'Crane components and spare parts for equipment upkeep or replacement requirements.',
-    icon: CircleGauge,
+    description: 'Replacement components and spares for crane upkeep.',
+    detail: 'Critical components',
+    icon: PackageCheck,
   },
   {
     title: 'Industrial structures & fabrication',
-    description: 'Engineering and fabrication enquiries for project-specific industrial structures.',
+    description: 'Project-specific industrial structures and fabrication.',
+    detail: 'Built for application',
     icon: Hammer,
   },
 ]
 
-const applications = [
+const industries = [
   {
-    title: 'Manufacturing & workshops',
-    description: 'Overhead cranes and hoists for moving materials within production and service bays.',
-    icon: Cog,
+    name: 'Steel',
+    description: 'Ladle handling, billet movement and continuous-casting bay lifts with attention to heat exposure and operating duty.',
+    icon: Factory,
   },
   {
-    title: 'Warehousing & logistics',
-    description: 'Lifting equipment and goods lifts for material movement between work and storage areas.',
+    name: 'Automotive',
+    description: 'Crane and jib applications around assembly, press-shop and paint-line material flow.',
+    icon: CarFront,
+  },
+  {
+    name: 'Cement',
+    description: 'Raw-mill, kiln and packing-plant handling where dust protection is part of the equipment brief.',
     icon: Building2,
   },
   {
-    title: 'Steel & fabrication',
-    description: 'Crane and hoist arrangements for handling stock, components and fabricated sections.',
-    icon: Hammer,
+    name: 'Warehousing',
+    description: 'Goods lifts and light-duty EOT cranes for racking, cross-docking and dispatch operations.',
+    icon: PackageCheck,
   },
   {
-    title: 'Construction & infrastructure',
-    description: 'Gantry and lifting equipment for site, yard and project-material handling needs.',
-    icon: ShieldCheck,
-  },
-]
-
-const workPhotos = [
-  {
-    title: 'Crane maintenance',
-    description: 'Inspection and maintenance activity around an industrial hoist.',
-    image: images.services.repair,
-    alt: 'Technician inspecting an industrial hoist in a workshop',
+    name: 'Power plants',
+    description: 'Turbine-hall and boiler-bay lifting planned around critical loads and site procedures.',
+    icon: Zap,
   },
   {
-    title: 'Welding & fabrication',
-    description: 'Steel fabrication work in a workshop environment.',
-    image: images.products.fabrication,
-    alt: 'Worker welding steel with sparks in a fabrication workshop',
+    name: 'Paper mills',
+    description: 'Reel and pulp-yard handling for humid or corrosive operating environments.',
+    icon: Leaf,
+  },
+  {
+    name: 'Pharmaceuticals',
+    description: 'Hoist requirements for controlled, low-particulate environments where cleanroom compatibility is specified.',
+    icon: HeartPulse,
+  },
+  {
+    name: 'Construction',
+    description: 'Site gantries and precast handling arrangements for outdoor project conditions.',
+    icon: HardHat,
+  },
+  {
+    name: 'Food processing',
+    description: 'Hygienic material handling, including stainless or wash-down requirements where specified.',
+    icon: Leaf,
   },
 ]
 
@@ -101,6 +120,7 @@ function Logo({ light = false }: { light?: boolean }) {
 
 function Header() {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
     if (!open) return
@@ -111,18 +131,30 @@ function Header() {
     return () => window.removeEventListener('keydown', closeOnEscape)
   }, [open])
 
+  useEffect(() => {
+    const updateHeader = () => setScrolled(window.scrollY > 24)
+    updateHeader()
+    window.addEventListener('scroll', updateHeader, { passive: true })
+    return () => window.removeEventListener('scroll', updateHeader)
+  }, [])
+
   return (
     <>
       <div className="utility-bar">
         <div className="container-shell utility-bar-inner">
           <span><MapPin size={14} aria-hidden="true" /> Indore, Madhya Pradesh</span>
           <div>
-            <a href={`tel:${brand.phone}`}><Phone size={13} aria-hidden="true" /> {brand.phoneDisplay}</a>
+            <span className="utility-phone-group">
+              <Phone size={13} aria-hidden="true" />
+              <a href={`tel:${brand.phone}`}>{brand.phoneDisplay}</a>
+              <span aria-hidden="true">,</span>
+              <a href={`tel:${brand.phoneSecondary}`}>{brand.phoneSecondaryDisplay}</a>
+            </span>
             <a className="utility-email" href={`mailto:${brand.email}`}><Mail size={13} aria-hidden="true" /> {brand.email}</a>
           </div>
         </div>
       </div>
-      <header className="site-header">
+      <header className={`site-header ${scrolled ? 'site-header-scrolled' : ''}`}>
         <div className="container-shell site-header-inner">
           <Logo />
           <nav className="primary-nav" aria-label="Main navigation">
@@ -179,32 +211,66 @@ function Hero() {
     <section id="home" className="hero-section">
       <div className="container-shell hero-layout">
         <div className="hero-copy reveal">
-          <p className="eyebrow">Industrial engineering · Indore, Madhya Pradesh</p>
-          <h1>Engineering reliable lifting solutions <span>for industrial work.</span></h1>
+          <p className="eyebrow">Industrial cranes &amp; material handling solutions</p>
+          <h1>
+            <span>Engineered for capacity.</span>
+            <span>Built for reliability.</span>
+            <strong>Custom lifting systems for demanding industries.</strong>
+          </h1>
           <p className="hero-description">
-            R.K. Engineering Works manufactures and supplies EOT cranes, crane components, industrial structures and engineering works. Share your lifting or fabrication requirement to start a project-specific conversation.
+            R.K. Engineering Works manufactures and supplies high-capacity EOT cranes, jib cranes, gantry cranes, goods lifts, wire rope hoists, and industrial material handling systems. Share your lifting requirement to start a project-specific conversation.
           </p>
           <div className="hero-actions">
-            <a href="#products" className="button-primary">Explore Products <ArrowRight size={17} aria-hidden="true" /></a>
-            <a href="#contact" className="button-secondary">Request a Quote</a>
+            <a href="#contact" className="button-primary">Request a Quote <ArrowRight size={17} aria-hidden="true" /></a>
+            <a href="#products" className="button-secondary">View Our Products <ArrowRight size={17} aria-hidden="true" /></a>
+            <a href={`tel:${brand.phone}`} className="hero-call-action"><Phone size={14} aria-hidden="true" /> Call engineering team</a>
           </div>
-          <a href={`tel:${brand.phone}`} className="hero-direct-contact">
-            <Phone size={15} aria-hidden="true" /> Talk to our team <strong>{brand.phoneDisplay}</strong>
-          </a>
+          <div className="hero-proof-points" aria-label="Company information">
+            <span><Check size={14} aria-hidden="true" /> Indore based</span>
+            <span><Check size={14} aria-hidden="true" /> GST registered</span>
+            <span><Check size={14} aria-hidden="true" /> Custom engineered</span>
+            <span><Check size={14} aria-hidden="true" /> Project consultation</span>
+          </div>
         </div>
         <figure className="hero-visual reveal">
-          <img
-            src={images.hero}
-            alt="Orange EOT crane spanning an industrial manufacturing workshop"
-            fetchPriority="high"
-          />
-          <figcaption>
-            <span>Material handling</span>
-            <strong>EOT crane systems</strong>
-          </figcaption>
+          <div className="hero-image-frame">
+            <img
+              src={images.hero}
+              alt="R.K. Engineering Works overhead crane installed in an industrial workshop"
+              fetchPriority="high"
+            />
+            <span className="hero-tech-label hero-tech-label-hoist">Hoist assembly</span>
+            <span className="hero-tech-label hero-tech-label-girder">Main girder</span>
+            <figcaption>
+              <span>Industrial lifting</span>
+              <strong>EOT crane systems</strong>
+            </figcaption>
+          </div>
+          <div className="hero-spec-card" aria-label="Project-specific crane parameters">
+            <div className="hero-spec-card-heading">
+              <span>Project parameters</span>
+              <strong>Designed to requirement</strong>
+            </div>
+            <dl>
+              <div><dt>Capacity</dt><dd>Project specific</dd></div>
+              <div><dt>Span</dt><dd>Project specific</dd></div>
+              <div><dt>Lift height</dt><dd>Project specific</dd></div>
+              <div><dt>Duty class</dt><dd>Application based</dd></div>
+            </dl>
+          </div>
         </figure>
       </div>
-      <a className="hero-scroll" href="#about"><span>Scroll to explore</span><ArrowDown size={16} aria-hidden="true" /></a>
+      <div className="container-shell hero-industry-strip reveal" aria-label="Industries served">
+        <span className="hero-industry-label">Industries we serve</span>
+        <div>
+          <span>Steel</span>
+          <span>Automotive</span>
+          <span>Cement</span>
+          <span>Warehousing</span>
+          <span>Power</span>
+          <span>Infrastructure</span>
+        </div>
+      </div>
     </section>
   )
 }
@@ -250,9 +316,7 @@ function App() {
     const message = [
       'Hello R.K. Engineering Works, I would like to discuss an industrial engineering requirement.',
       `Name: ${data.get('name')}`,
-      `Company: ${data.get('company') || 'Not provided'}`,
       `Phone: ${data.get('phone')}`,
-      `Email: ${data.get('email') || 'Not provided'}`,
       `Product or service: ${data.get('service')}`,
       `Project details: ${data.get('details')}`,
     ].join('\n')
@@ -273,14 +337,6 @@ function App() {
       <Header />
       <main id="main-content">
         <Hero />
-
-        <section className="trust-strip" aria-label="Business information">
-          <div className="container-shell trust-strip-inner">
-            <div><span>Based in</span><strong>Indore, Madhya Pradesh</strong></div>
-            <div><span>Business focus</span><strong>EOT cranes &amp; material handling</strong></div>
-            <div><span>Direct contact</span><strong>Phone, WhatsApp &amp; email</strong></div>
-          </div>
-        </section>
 
         <section id="about" className="page-section page-section-paper">
           <div className="container-shell about-layout">
@@ -310,23 +366,25 @@ function App() {
 
         <CatalogSection onQuote={requestQuote} />
 
-        <section id="industries" className="page-section">
+        <section id="industries" className="page-section page-section-paper">
           <div className="container-shell">
             <SectionHeading
-              label="Typical applications"
-              title="Equipment for the movement of materials."
-              description="These are common industrial contexts for cranes, hoists and lifts. Final suitability depends on capacity, layout, duty and site conditions."
+              label="Industries served"
+              title="Sector-specific lifting expertise."
+              description="Every industry lifts differently. Equipment choices depend on load, duty cycle, site environment and applicable requirements."
             />
-            <div className="application-grid">
-              {applications.map((application) => {
-                const Icon = application.icon
+            <div className="sector-grid">
+              {industries.map((industry, index) => {
+                const IndustryIcon = industry.icon
                 return (
-                  <article className="application-card reveal" key={application.title}>
-                    <span className="application-icon"><Icon size={20} aria-hidden="true" /></span>
-                    <div>
-                      <h3>{application.title}</h3>
-                      <p>{application.description}</p>
+                  <article className="sector-card reveal" key={industry.name}>
+                    <div className="sector-card-top">
+                      <span className="sector-card-icon"><IndustryIcon size={21} strokeWidth={1.8} aria-hidden="true" /></span>
+                      <span className="sector-card-index">{String(index + 1).padStart(2, '0')}</span>
                     </div>
+                    <h3>{industry.name}</h3>
+                    <p>{industry.description}</p>
+                    <span className="sector-card-rule" aria-hidden="true" />
                   </article>
                 )
               })}
@@ -342,13 +400,17 @@ function App() {
               description="Discuss the equipment, service or project scope you need. Quotations are prepared on request."
             />
             <div className="service-grid">
-              {services.map((service) => {
-                const Icon = service.icon
+              {services.map((service, index) => {
+                const ServiceIcon = service.icon
                 return (
                   <article className="service-card reveal" key={service.title}>
-                    <span className="service-icon"><Icon size={22} aria-hidden="true" /></span>
+                    <div className="service-card-header">
+                      <span className="service-card-icon"><ServiceIcon size={24} strokeWidth={1.7} aria-hidden="true" /></span>
+                      <span className="service-card-index">{String(index + 1).padStart(2, '0')}</span>
+                    </div>
+                    <p className="service-card-detail">{service.detail}</p>
                     <h3>{service.title}</h3>
-                    <p>{service.description}</p>
+                    <p className="service-card-description">{service.description}</p>
                     <a
                       href="#contact"
                       className="text-link"
@@ -357,70 +419,11 @@ function App() {
                         requestQuote(service.title)
                       }}
                     >
-                      Discuss this service <ArrowRight size={15} aria-hidden="true" />
+                      Discuss {service.title} <ArrowRight size={15} aria-hidden="true" />
                     </a>
                   </article>
                 )
               })}
-            </div>
-          </div>
-        </section>
-
-        <section id="work" className="page-section">
-          <div className="container-shell">
-            <SectionHeading
-              label="Workshop & field work"
-              title="Engineering work, in context."
-              description="A closer look at crane maintenance and fabrication activity. Contact us to discuss the scope for your site."
-            />
-            <div className="work-grid">
-              {workPhotos.map((photo) => (
-                <figure className="work-card reveal" key={photo.title}>
-                  <img src={photo.image} alt={photo.alt} loading="lazy" />
-                  <figcaption>
-                    <span>Workshop activity</span>
-                    <strong>{photo.title}</strong>
-                    <small>{photo.description}</small>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="page-section page-section-paper">
-          <div className="container-shell">
-            <SectionHeading
-              label="How to get started"
-              title="A clear brief makes a better first conversation."
-              description="Share the details you already know. The team can follow up on the remaining requirements before preparing a quotation."
-            />
-            <div className="approach-grid">
-              {[
-                ['01', 'Describe the application', 'Tell us what needs to be lifted or moved, and where the equipment will operate.'],
-                ['02', 'Share key requirements', 'Include capacity, span, lifting height, travel, duty and site constraints where available.'],
-                ['03', 'Choose how to connect', 'Request a quote through the form, or contact the team directly by phone or WhatsApp.'],
-              ].map(([number, title, description]) => (
-                <article className="approach-step reveal" key={number}>
-                  <span>{number}</span>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="quote-band">
-          <div className="container-shell quote-band-inner">
-            <div>
-              <p className="eyebrow">Project enquiries</p>
-              <h2>Have a lifting or fabrication requirement?</h2>
-              <p>Share the application and site details to start a conversation with R.K. Engineering Works.</p>
-            </div>
-            <div className="quote-band-actions">
-              <a href="#contact" className="button-primary">Request a Quote <ArrowRight size={16} aria-hidden="true" /></a>
-              <a href={whatsappUrl} target="_blank" rel="noreferrer" className="button-on-dark"><MessageCircle size={16} aria-hidden="true" /> WhatsApp</a>
             </div>
           </div>
         </section>
@@ -431,12 +434,16 @@ function App() {
               <SectionHeading
                 label="Contact"
                 title="Let’s talk through your requirement."
-                description="Call, email or send a short brief. The enquiry form prepares a WhatsApp message for you to review and send."
+                description="Send your requirement by WhatsApp, or call/email us directly."
               />
               <div className="contact-links">
                 <a href={`tel:${brand.phone}`} className="contact-link">
                   <span className="contact-icon"><Phone size={18} aria-hidden="true" /></span>
                   <span><small>Call the team</small><strong>{brand.phoneDisplay}</strong></span>
+                </a>
+                <a href={`tel:${brand.phoneSecondary}`} className="contact-link">
+                  <span className="contact-icon"><Phone size={18} aria-hidden="true" /></span>
+                  <span><small>Alternate number</small><strong>{brand.phoneSecondaryDisplay}</strong></span>
                 </a>
                 <a href={`mailto:${brand.email}`} className="contact-link">
                   <span className="contact-icon"><Mail size={18} aria-hidden="true" /></span>
@@ -461,15 +468,12 @@ function App() {
             <form className="quote-form" onSubmit={submitEnquiry} onChange={() => setPreparedWhatsAppUrl(null)}>
               <div className="quote-form-heading">
                 <span className="eyebrow">Request a quote</span>
-                <h3>Tell us what you need.</h3>
-                <p>Required fields are marked *. Your details are placed into a WhatsApp message; nothing is sent until you review and press Send there.</p>
+                <h3>Request a quote</h3>
+                <p>We’ll prepare a WhatsApp message for you to review and send.</p>
               </div>
               <div className="form-grid">
                 <label htmlFor="quote-name">Name <span>*</span>
                   <input id="quote-name" name="name" autoComplete="name" required />
-                </label>
-                <label htmlFor="quote-company">Company
-                  <input id="quote-company" name="company" autoComplete="organization" />
                 </label>
                 <label htmlFor="quote-phone">Phone <span>*</span>
                   <input
@@ -480,9 +484,6 @@ function App() {
                     pattern={'\\+?[0-9][0-9 \\(\\)\\-]{5,15}[0-9]'}
                     required
                   />
-                </label>
-                <label htmlFor="quote-email">Email
-                  <input id="quote-email" name="email" type="email" autoComplete="email" />
                 </label>
                 <label className="form-full" htmlFor="quote-service">Product or service <span>*</span>
                   <select
@@ -545,14 +546,11 @@ function App() {
             <div className="footer-link-list">{navigation.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}</div>
           </div>
           <div>
-            <h3>Product families</h3>
-            <div className="footer-link-list">{catalogFamilies.slice(0, 6).map((family) => <a key={family.id} href="#products">{family.title}</a>)}</div>
-          </div>
-          <div>
             <h3>Contact</h3>
             <div className="footer-link-list footer-contact-list">
               <span>{brand.address}</span>
               <a href={`tel:${brand.phone}`}>{brand.phoneDisplay}</a>
+              <a href={`tel:${brand.phoneSecondary}`}>{brand.phoneSecondaryDisplay}</a>
               <a href={`mailto:${brand.email}`}>{brand.email}</a>
               <span>GSTIN: {brand.gstin}</span>
             </div>
