@@ -17,7 +17,7 @@ export const brand = {
 export const images = {
   logo: '/images/rk-engineering-logo.jpg',
   logoFull: '/images/local/rk-engineering-logo-full.jpeg',
-  hero: '/images/eot-crane.jpg',
+  hero: '/images/hero-crane.png',
   facility: '/images/eot-crane.jpg',
   hoist: '/images/local/double-hoist-system.jpeg',
   products: {
